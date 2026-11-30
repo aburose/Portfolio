@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نايف عبدالله الغامدي | مصمم ومطور برمجيات</title>
+    <meta name="description" content="البورتفوليو الرسمي للمصمم ومطور البرمجيات نايف عبدالله الغامدي - تطوير تطبيقات الويب المتكاملة، أنظمة الإدارة السحابية، والأتمتة الذكية.">
+    
+    <!-- Google Fonts: Cairo & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#05070A',
+                            900: '#090D16',
+                            800: '#0F1623',
+                            700: '#182236',
+                        },
+                        emerald: {
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                        },
+                        cyan: {
+                            400: '#22D3EE',
+                            500: '#06B6D4',
+                            600: '#0891B2',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    },
+                    animation: {
+                        'aurora': 'aurora 14s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        aurora: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(-30px, 20px) scale(1.08)' },
+                            '100%': { transform: 'translate(25px, -15px) scale(0.95)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05070A;
+        }
+        html:not(.dark) ::-webkit-scrollbar-track {
+            background: #F8FAFC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #10B981, #06B6D4, #F59E0B);
+            border-radius: 9999px;
+        }
+
+        /* Cosmic Dot-Matrix Background */
+        .bg-dot-matrix {
+            background-image: radial-gradient(rgba(16, 185, 129, 0.16) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        html:not(.dark) .bg-dot-matrix {
+            background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Cyber-Luxe Bento Glass Cards */
+        .bento-card {
+            position: relative;
+            background: rgba(9, 13, 22, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        html:not(.dark) .bento-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.07);
+        }
+
+        .bento-card:hover {
+            border-color: rgba(16, 185, 129, 0.45);
+            box-shadow: 0 24px 48px -12px rgba(16, 185, 129, 0.14);
+        }
+
+        /* Bento Spotlight Hover Effect */
+        .bento-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(16, 185, 129, 0.12),
+                rgba(6, 182, 212, 0.05) 40%,
+                transparent 70%
+            );
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .bento-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typing Cursor */
+        .typing-cursor::after {
+            content: '▋';
+            animation: blink 0.85s infinite;
+            color: #10B981;
+            margin-right: 6px;
+            font-size: 0.85em;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Gradient Text */
+        .text-aurora {
+            background: linear-gradient(135deg, #10B981 0%, #06B6D4 48%, #F59E0B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 3D Tilt Wrapper */
+        .tilt-wrapper {
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-white overflow-x-hidden transition-colors duration-300 bg-dot-matrix">
+
+    <!-- Top Scroll Progress Bar -->
+    <div class="fixed top-0 inset-x-0 h-1 z-[60] bg-transparent pointer-events-none">
+        <div id="scroll-progress" class="h-full w-0 bg-gradient-to-l from-emerald-500 via-cyan-400 to-gold-500 transition-all duration-100"></div>
+    </div>
+
+    <!-- Cosmic Aurora Ambient Mesh Background -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-32 -right-32 w-[32rem] h-[32rem] bg-emerald-500/15 dark:bg-emerald-500/10 rounded-full blur-[120px] animate-aurora"></div>
+        <div class="absolute top-1/3 -left-32 w-[30rem] h-[30rem] bg-cyan-500/15 dark:bg-cyan-500/10 rounded-full blur-[120px] animate-aurora" style="animation-delay: -4s;"></div>
+        <div class="absolute -bottom-32 right-1/4 w-[28rem] h-[28rem] bg-gold-500/15 dark:bg-gold-500/10 rounded-full blur-[120px] animate-aurora" style="animation-delay: -8s;"></div>
+    </div>
+
+    <!-- ==================== FLOATING GLASS DOCK NAVBAR ==================== -->
+    <header class="fixed top-3 inset-x-0 z-50 px-4 sm:px-6 lg:px-8 transition-all duration-300">
+        <nav class="max-w-6xl mx-auto rounded-full bento-card px-4 sm:px-6 py-2.5 flex items-center justify-between">
+            <!-- Brand Identity -->
+            <a href="#home" class="relative z-10 flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-500 via-cyan-500 to-gold-500 p-[2px] shadow-lg shadow-emerald-500/20 group-hover:rotate-6 transition-transform">
+                    <div class="w-full h-full rounded-full bg-white dark:bg-obsidian-950 flex items-center justify-center font-black text-sm text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-gold-400">
+                        ن غ
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white leading-none">
+                        نايف الغامدي
+                    </span>
+                    <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 tracking-wider mt-0.5">
+                        NAIF.DEV
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Pill Navigation -->
+            <ul class="relative z-10 hidden lg:flex items-center gap-1.5 bg-slate-200/60 dark:bg-obsidian-900/90 p-1.5 rounded-full border border-slate-300/40 dark:border-white/5 text-xs font-bold">
+                <li><a href="#home" class="nav-pill px-4 py-1.5 rounded-full bg-emerald-500 text-white shadow-sm transition-all">الرئيسية</a></li>
+                <li><a href="#about" class="nav-pill px-4 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition-all">نبذة عني</a></li>
+                <li><a href="#skills" class="nav-pill px-4 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition-all">المهارات</a></li>
+                <li><a href="#projects" class="nav-pill px-4 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition-all">المشاريع</a></li>
+                <li><a href="#services" class="nav-pill px-4 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition-all">الخدمات</a></li>
+                <li><a href="#contact" class="nav-pill px-4 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition-all">تواصل معي</a></li>
+            </ul>
+
+            <!-- Right Controls -->
+            <div class="relative z-10 flex items-center gap-2">
+                <!-- Theme Switcher -->
+                <button id="theme-toggle" aria-label="تبديل المظهر" class="p-2.5 rounded-full bg-slate-200/70 dark:bg-obsidian-800 text-slate-700 dark:text-gold-400 hover:bg-emerald-500/15 dark:hover:bg-emerald-500/20 border border-slate-300/40 dark:border-white/10 transition-all active:scale-95">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-obsidian-900"></i>
+                </button>
+
+                <!-- Hire CTA -->
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 text-white font-extrabold text-xs shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5">
+                    <span>ابدأ مشروعك</span>
+                    <i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i>
+                </a>
+
+                <!-- Mobile Drawer Button -->
+                <button id="mobile-menu-btn" aria-label="القائمة" class="lg:hidden p-2.5 rounded-full bg-slate-200/70 dark:bg-obsidian-800 text-slate-800 dark:text-white border border-slate-300/40 dark:border-white/10">
+                    <i data-lucide="menu" id="menu-icon-open" class="w-4 h-4"></i>
+                    <i data-lucide="x" id="menu-icon-close" class="w-4 h-4 hidden"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-2 max-w-6xl mx-auto rounded-3xl bento-card p-5 shadow-2xl">
+            <ul class="flex flex-col gap-2 text-sm font-bold">
+                <li><a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-2xl bg-emerald-500/15 text-emerald-500">الرئيسية</a></li>
+                <li><a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-slate-200/50 dark:hover:bg-obsidian-800 transition-colors">نبذة عني</a></li>
+                <li><a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-slate-200/50 dark:hover:bg-obsidian-800 transition-colors">المهارات والتقنيات</a></li>
+                <li><a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-slate-200/50 dark:hover:bg-obsidian-800 transition-colors">معرض المشاريع</a></li>
+                <li><a href="#services" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-slate-200/50 dark:hover:bg-obsidian-800 transition-colors">الخدمات البرمجية</a></li>
+                <li><a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-slate-200/50 dark:hover:bg-obsidian-800 transition-colors">تواصل معي</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- ==================== HERO SECTION (SPLIT BENTO & INTERACTIVE 3D WORKSPACE) ==================== -->
+        <section id="home" class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left/Right RTL Content Column -->
+                <div class="lg:col-span-6 text-center lg:text-right space-y-6">
+                    <!-- Availability Status Pill -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bento-card text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <span>متاح للمشاريع البرمجية والاستشارات التقنية</span>
+                    </div>
+
+                    <!-- Main Title -->
+                    <div class="space-y-2">
+                        <p class="text-base sm:text-lg font-bold text-slate-500 dark:text-slate-400">
+                            أهلاً بك، أنا المطور والمصمم
+                        </p>
+                        <h1 class="text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.15] text-slate-900 dark:text-white">
+                            نايف عبدالله <span class="text-aurora">الغامدي</span>
+                        </h1>
+                    </div>
+
+                    <!-- Dynamic Typing Role -->
+                    <div class="h-10 sm:h-12 flex items-center justify-center lg:justify-start">
+                        <span class="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-gold-500 dark:text-gold-400 typing-cursor" id="typing-text"></span>
+                    </div>
+
+                    <!-- Value Proposition -->
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300/90 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        أهندس تجارب رقمية متكاملة تجمع بين دقة التصميم العصري وقوة البنية البرمجية. متخصص في بناء تطبيقات الويب التفاعلية، الأنظمة السحابية، وحلول الأتمتة المدعومة بالذكاء الاصطناعي.
+                    </p>
+
+                    <!-- Primary & Secondary CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#projects" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:opacity-95 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-500/25 flex items-center gap-2.5 transition-all hover:-translate-y-1">
+                            <span>استعرض المشاريع</span>
+                            <i data-lucide="folder-kanban" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#contact" class="px-7 py-3.5 rounded-2xl bento-card hover:border-gold-400/60 text-slate-800 dark:text-white font-extrabold text-sm sm:text-base flex items-center gap-2.5 transition-all hover:-translate-y-1">
+                            <span>تواصل معي</span>
+                            <i data-lucide="send" class="w-4 h-4 text-gold-500"></i>
+                        </a>
+                    </div>
+
+                    <!-- Tech Highlights Strip -->
+                    <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-[11px] font-mono">
+                        <span class="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold">Full-Stack Web</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 font-semibold">Firebase & SQL</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-gold-500/10 text-gold-600 dark:text-gold-400 border border-gold-500/20 font-semibold">AI & n8n Automation</span>
+                    </div>
+                </div>
+
+                <!-- Interactive 3D Live Workspace Card -->
+                <div class="lg:col-span-6 flex justify-center">
+                    <div id="workspace-tilt" class="tilt-wrapper relative w-full max-w-xl animate-float">
+                        <!-- Outer Aurora Halo -->
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-emerald-500 via-cyan-500 to-gold-500 rounded-3xl blur-xl opacity-35"></div>
+                        
+                        <!-- Terminal / IDE Container -->
+                        <div class="relative rounded-3xl bg-obsidian-900/95 border border-white/10 shadow-2xl overflow-hidden text-slate-200">
+                            <!-- Top IDE Titlebar & Interactive Tabs -->
+                            <div class="bg-obsidian-950/90 px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+
+                                <!-- Switchable File Tabs -->
+                                <div class="flex items-center gap-1 bg-obsidian-900 p-1 rounded-xl border border-white/5 font-mono text-[11px]" dir="ltr">
+                                    <button data-code-tab="profile" class="code-tab-btn active px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-semibold transition-all">
+                                        profile.json
+                                    </button>
+                                    <button data-code-tab="stack" class="code-tab-btn px-3 py-1 rounded-lg text-slate-400 hover:text-white transition-all">
+                                        stack.ts
+                                    </button>
+                                    <button data-code-tab="deploy" class="code-tab-btn px-3 py-1 rounded-lg text-slate-400 hover:text-white transition-all">
+                                        deploy.sh
+                                    </button>
+                                </div>
+
+                                <!-- Interactive Run Build Button -->
+                                <button id="run-deploy-btn" class="px-3 py-1 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-600 hover:opacity-90 text-white font-mono text-[11px] font-bold flex items-center gap-1.5 shadow-md transition-all active:scale-95" dir="ltr">
+                                    <i data-lucide="play" class="w-3 h-3 fill-current"></i>
+                                    <span>Build & Deploy</span>
+                                </button>
+                            </div>
+
+                            <!-- Code Display Viewport (LTR for Code) -->
+                            <div class="p-5 sm:p-6 min-h-[250px] flex flex-col justify-between" dir="ltr">
+                                <pre id="code-viewport" class="text-left font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto text-slate-300"></pre>
+
+                                <!-- Interactive Terminal Output Console -->
+                                <div id="terminal-output" class="mt-4 pt-3 border-t border-white/10 font-mono text-[11px] text-emerald-400 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-cyan-400">❯</span>
+                                        <span id="terminal-status-text">System ready. Click "Build & Deploy" to test pipeline.</span>
+                                    </div>
+                                    <span class="text-slate-500">v2.6.0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== BENTO GRID: ABOUT & METRICS SECTION ==================== -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold border border-emerald-500/20">
+                        <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                        <span>الهوية والخبرات</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
+                        رؤية هندسية تجمع <span class="text-aurora">الجمال بالأداء الفائق</span>
+                    </h2>
+                </div>
+
+                <!-- Modern Bento Grid Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
+                    
+                    <!-- Bento Box 1: Main Bio (7 cols) -->
+                    <div class="lg:col-span-7 bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6">
+                        <div class="relative z-10 space-y-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-500">
+                                    <i data-lucide="cpu" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-black text-slate-900 dark:text-white">نايف عبدالله الغامدي</h3>
+                                    <p class="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">مصمم واجهات ومطور برمجيات متكاملة</p>
+                                </div>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+                                أمتلك شغفاً عميقاً ببناء البرمجيات التي تحل مشكلات واقعية وترتقي بتجربة المستخدم. أعمل على تصميم وتطوير تطبيقات الويب التفاعلية، أنظمة إدارة الموارد والحجوزات، وأدوات الأتمتة الذكية التي تربط بين الخدمات السحابية والذكاء الاصطناعي.
+                            </p>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+                                أركز في كل مشروع على نظافة الكود المصدري، سرعة الاستجابة على كافة الشاشات، وتطبيق أحدث معايير التصميم العصري (UI/UX) بما يضمن منتجاً رقمياً موثوقاً وقابلاً للتوسع.
+                            </p>
+                        </div>
+
+                        <!-- Location & Availability Strip -->
+                        <div class="relative z-10 pt-4 border-t border-slate-200/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm font-bold">
+                            <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-gold-500"></i>
+                                <span>جدة، المملكة العربية السعودية 🇸🇦</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
+                                <i data-lucide="globe" class="w-4 h-4"></i>
+                                <span>عمل عن بُعد واستشارات تقنية</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bento Box 2: Animated Metrics 2x2 Grid (5 cols) -->
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-4 sm:gap-5">
+                        <!-- Metric 1 -->
+                        <div class="bento-card rounded-3xl p-6 flex flex-col items-center justify-center text-center group">
+                            <div class="relative z-10">
+                                <div class="w-11 h-11 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white flex items-center justify-center" dir="ltr">
+                                    <span class="counter" data-target="5">0</span><span class="text-emerald-500">+</span>
+                                </div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 mt-1">سنوات خبرة</p>
+                            </div>
+                        </div>
+
+                        <!-- Metric 2 -->
+                        <div class="bento-card rounded-3xl p-6 flex flex-col items-center justify-center text-center group">
+                            <div class="relative z-10">
+                                <div class="w-11 h-11 mx-auto rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="folder-check" class="w-5 h-5"></i>
+                                </div>
+                                <div class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white flex items-center justify-center" dir="ltr">
+                                    <span class="counter" data-target="40">0</span><span class="text-cyan-500">+</span>
+                                </div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 mt-1">مشروع مكتمل</p>
+                            </div>
+                        </div>
+
+                        <!-- Metric 3 -->
+                        <div class="bento-card rounded-3xl p-6 flex flex-col items-center justify-center text-center group">
+                            <div class="relative z-10">
+                                <div class="w-11 h-11 mx-auto rounded-2xl bg-gold-500/15 text-gold-500 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                                </div>
+                                <div class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white flex items-center justify-center" dir="ltr">
+                                    <span class="counter" data-target="99">0</span><span class="text-gold-500">%</span>
+                                </div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 mt-1">رضا العملاء</p>
+                            </div>
+                        </div>
+
+                        <!-- Metric 4 -->
+                        <div class="bento-card rounded-3xl p-6 flex flex-col items-center justify-center text-center group">
+                            <div class="relative z-10">
+                                <div class="w-11 h-11 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="layers" class="w-5 h-5"></i>
+                                </div>
+                                <div class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white flex items-center justify-center" dir="ltr">
+                                    <span class="counter" data-target="15">0</span><span class="text-emerald-500">+</span>
+                                </div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 mt-1">تقنية متقنة</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bento Box 3: Interactive Workflow Pillars (Full 12 cols) -->
+                    <div class="md:col-span-2 lg:col-span-12 bento-card rounded-3xl p-6 sm:p-7">
+                        <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                            <div class="space-y-1">
+                                <h4 class="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+                                    <i data-lucide="workflow" class="w-5 h-5 text-cyan-500"></i>
+                                    <span>منهجية العمل الهندسية</span>
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">خطوات مدروسة لضمان تحويل فكرتك إلى منتج رقمي متكامل بأعلى جودة</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full lg:w-auto">
+                                <div class="px-4 py-3 rounded-2xl bg-slate-100/80 dark:bg-obsidian-900/90 border border-slate-200/60 dark:border-white/5 flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-500 font-mono text-xs font-bold flex items-center justify-center">01</span>
+                                    <span class="text-xs font-extrabold">التحليل والتخطيط</span>
+                                </div>
+                                <div class="px-4 py-3 rounded-2xl bg-slate-100/80 dark:bg-obsidian-900/90 border border-slate-200/60 dark:border-white/5 flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-500 font-mono text-xs font-bold flex items-center justify-center">02</span>
+                                    <span class="text-xs font-extrabold">تصميم UI/UX</span>
+                                </div>
+                                <div class="px-4 py-3 rounded-2xl bg-slate-100/80 dark:bg-obsidian-900/90 border border-slate-200/60 dark:border-white/5 flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-500 font-mono text-xs font-bold flex items-center justify-center">03</span>
+                                    <span class="text-xs font-extrabold">البرمجة والربط</span>
+                                </div>
+                                <div class="px-4 py-3 rounded-2xl bg-slate-100/80 dark:bg-obsidian-900/90 border border-slate-200/60 dark:border-white/5 flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-500 font-mono text-xs font-bold flex items-center justify-center">04</span>
+                                    <span class="text-xs font-extrabold">الاختبار والإطلاق</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TECH STACK & SKILLS MATRIX ==================== -->
+        <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gold-500/10 text-gold-600 dark:text-gold-400 text-xs font-extrabold border border-gold-500/20">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>المهارات والتقنيات</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
+                        الترسانة <span class="text-aurora">التقنية والأدوات</span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+                        مجموعة متكاملة من التقنيات الحديثة لتطوير الويب، قواعد البيانات، تطبيقات سطح المكتب، وأتمتة الذكاء الاصطناعي.
+                    </p>
+                </div>
+
+                <!-- Filterable Pill Tabs -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="skills-tabs">
+                    <button data-skill-cat="all" class="skill-filter-btn active px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm bg-gradient-to-r from-emerald-500 to-cyan-600 text-white shadow-lg shadow-emerald-500/25 transition-all">
+                        الكل
+                    </button>
+                    <button data-skill-cat="web" class="skill-filter-btn px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm bento-card text-slate-700 dark:text-slate-300 hover:border-emerald-400 transition-all">
+                        تطوير الويب
+                    </button>
+                    <button data-skill-cat="cloud" class="skill-filter-btn px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm bento-card text-slate-700 dark:text-slate-300 hover:border-emerald-400 transition-all">
+                        قواعد البيانات والسحابة
+                    </button>
+                    <button data-skill-cat="desktop" class="skill-filter-btn px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm bento-card text-slate-700 dark:text-slate-300 hover:border-emerald-400 transition-all">
+                        تطبيقات سطح المكتب والأتمتة
+                    </button>
+                    <button data-skill-cat="ai" class="skill-filter-btn px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm bento-card text-slate-700 dark:text-slate-300 hover:border-emerald-400 transition-all">
+                        الذكاء الاصطناعي والتكامل
+                    </button>
+                </div>
+
+                <!-- Skills Bento Grid -->
+                <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FEATURED PROJECTS SHOWCASE ==================== -->
+        <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-extrabold border border-cyan-500/20">
+                        <i data-lucide="rocket" class="w-3.5 h-3.5"></i>
+                        <span>معرض الأعمال</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
+                        مشاريع ومنصات <span class="text-aurora">مختارة بعناية</span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+                        استكشف أبرز الأنظمة والتطبيقات التي قمت بتصميمها وتطويرها. اضغط على أي مشروع لعرض دراسة الحالة والتفاصيل المعمارية.
+                    </p>
+                </div>
+
+                <!-- Project Category Filter Pills -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10" id="project-filters">
+                    <button data-proj-cat="all" class="proj-filter-btn active px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm bg-gradient-to-r from-emerald-500 to-cyan-600 text-white shadow-lg shadow-emerald-500/20 transition-all">
+                        جميع المشاريع (6)
+                    </button>
+                    <button data-proj-cat="web" class="proj-filter-btn px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm bento-card text-slate-700 dark:text-slate-300 hover:border-emerald-400 transition-all">
+                        منصات وتطبيقات ويب
+                    </button>
+                    <button data-proj-cat="cloud" class="proj-filter-btn px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm bento-card text-slate-700 dark:text-slate-300 hover:border-emerald-400 transition-all">
+                        أنظمة سحابية وإدارية
+                    </button>
+                    <button data-proj-cat="automation" class="proj-filter-btn px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm bento-card text-slate-700 dark:text-slate-300 hover:border-emerald-400 transition-all">
+                        أتمتة وأنظمة سطح مكتب
+                    </button>
+                </div>
+
+                <!-- Projects Bento Cards Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SERVICES SECTION ==================== -->
+        <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold border border-emerald-500/20">
+                        <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                        <span>الخدمات الاحترافية</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
+                        حلول رقمية <span class="text-aurora">مصممة لنجاح أعمالك</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Service 1 -->
+                    <div class="bento-card rounded-3xl p-7 group hover:-translate-y-2 transition-all">
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <i data-lucide="layout-template" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white mb-2.5">تطوير مواقع وتطبيقات الويب</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                تصميم وبرمجة منصات ويب تفاعلية فائقة السرعة متجاوبة مع جميع الأجهزة وداعمة للغة العربية (RTL) بأحدث التقنيات.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="bento-card rounded-3xl p-7 group hover:-translate-y-2 transition-all">
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-500/25 text-cyan-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <i data-lucide="database-zap" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white mb-2.5">أنظمة الإدارة السحابية</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                بناء لوحات تحكم لحظية لإدارة الحجوزات، الموظفين، والمتاجر الرقمية مدعومة بقواعد بيانات سحابية آمنة.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="bento-card rounded-3xl p-7 group hover:-translate-y-2 transition-all">
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 rounded-2xl bg-gold-500/15 border border-gold-500/25 text-gold-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <i data-lucide="bot" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white mb-2.5">الأتمتة الذكية وربط APIs</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                أتمتة سير العمل عبر n8n و Docker وربط نماذج الذكاء الاصطناعي (OpenAI & Gemini) وواتساب لرفع كفاءة التشغيل.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="bento-card rounded-3xl p-7 group hover:-translate-y-2 transition-all">
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <i data-lucide="monitor-check" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white mb-2.5">تطبيقات سطح المكتب والتقارير</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                تطوير أنظمة إدارية ومحاسبية متكاملة لبيئة Windows باستخدام C# و VB.NET مع تقارير Crystal Reports الاحترافية.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT & DIRECT CONNECT HUB ==================== -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gold-500/10 text-gold-600 dark:text-gold-400 text-xs font-extrabold border border-gold-500/20">
+                        <i data-lucide="message-square-plus" class="w-3.5 h-3.5"></i>
+                        <span>تواصل مباشر</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
+                        جاهز لتحويل فكرتك إلى <span class="text-aurora">واقع رقمي؟</span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+                        تواصل معي مباشرة عبر القنوات السريعة أو أرسل تفاصيل مشروعك عبر النموذج الذكي.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Quick Action Cards (5 cols) -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <!-- Email Quick Card with One-Click Copy -->
+                        <div class="bento-card rounded-3xl p-6 flex items-center justify-between gap-4">
+                            <div class="relative z-10 flex items-center gap-4 min-w-0">
+                                <div class="w-13 h-13 p-3.5 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="w-6 h-6"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-bold text-slate-500 dark:text-slate-400">البريد الإلكتروني المباشر</p>
+                                    <p class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate font-mono" dir="ltr">Saudipro3@gmail.com</p>
+                                </div>
+                            </div>
+                            <button onclick="copyTextToClipboard('Saudipro3@gmail.com')" class="relative z-10 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-white font-bold text-xs flex items-center gap-1.5 transition-all shrink-0">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>نسخ</span>
+                            </button>
+                        </div>
+
+                        <!-- WhatsApp Direct Connect Card -->
+                        <a href="https://wa.me/966545260991" target="_blank" rel="noopener noreferrer" class="bento-card rounded-3xl p-6 flex items-center justify-between gap-4 group block">
+                            <div class="relative z-10 flex items-center gap-4">
+                                <div class="w-13 h-13 p-3.5 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="message-circle" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-500 dark:text-slate-400">محادثة فورية عبر واتساب</p>
+                                    <p class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white font-mono" dir="ltr">+966545260991</p>
+                                </div>
+                            </div>
+                            <span class="relative z-10 w-9 h-9 rounded-full bg-cyan-500/15 text-cyan-500 flex items-center justify-center group-hover:bg-cyan-500 group-hover:text-white transition-all">
+                                <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
+                            </span>
+                        </a>
+
+                        <!-- Location Badge Card -->
+                        <div class="bento-card rounded-3xl p-6 flex items-center gap-4">
+                            <div class="relative z-10 flex items-center gap-4">
+                                <div class="w-13 h-13 p-3.5 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-500 dark:text-slate-400">المقر الرئيسي</p>
+                                    <p class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">جدة، المملكة العربية السعودية</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smart Contact Form (7 cols) -->
+                    <div class="lg:col-span-7 bento-card rounded-3xl p-7 sm:p-9">
+                        <div class="relative z-10">
+                            <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-6">أرسل تفاصيل مشروعك</h3>
+                            
+                            <form id="contact-form" class="space-y-5" novalidate>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="sender-name" class="block text-xs font-extrabold mb-2 text-slate-700 dark:text-slate-300">الاسم الكامل *</label>
+                                        <input type="text" id="sender-name" required placeholder="أدخل اسمك الكريم" class="w-full px-4 py-3.5 rounded-2xl bg-white/90 dark:bg-obsidian-950/90 border border-slate-300 dark:border-white/10 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all text-sm">
+                                    </div>
+                                    <div>
+                                        <label for="sender-contact" class="block text-xs font-extrabold mb-2 text-slate-700 dark:text-slate-300">البريد الإلكتروني أو الجوال *</label>
+                                        <input type="text" id="sender-contact" required placeholder="name@example.com" class="w-full px-4 py-3.5 rounded-2xl bg-white/90 dark:bg-obsidian-950/90 border border-slate-300 dark:border-white/10 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all text-sm">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="project-service" class="block text-xs font-extrabold mb-2 text-slate-700 dark:text-slate-300">نوع المشروع المطلوب</label>
+                                    <select id="project-service" class="w-full px-4 py-3.5 rounded-2xl bg-white/90 dark:bg-obsidian-950/90 border border-slate-300 dark:border-white/10 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all text-sm">
+                                        <option value="تطوير منصة أو تطبيق ويب">تطوير منصة أو تطبيق ويب متكامل</option>
+                                        <option value="نظام إدارة سحابي ولوحة تحكم">نظام إدارة سحابي ولوحة تحكم</option>
+                                        <option value="أتمتة ذكية وربط AI / APIs">أتمتة ذكية وربط AI / APIs</option>
+                                        <option value="تطبيق سطح مكتب وقواعد بيانات">تطبيق سطح مكتب وقواعد بيانات</option>
+                                        <option value="استشارة تقنية">استشارة تقنية</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="sender-message" class="block text-xs font-extrabold mb-2 text-slate-700 dark:text-slate-300">رسالتك أو تفاصيل الفكرة *</label>
+                                    <textarea id="sender-message" rows="4" required placeholder="اشرح باختصار فكرة المشروع أو المتطلبات الأساسية..." class="w-full px-4 py-3.5 rounded-2xl bg-white/90 dark:bg-obsidian-950/90 border border-slate-300 dark:border-white/10 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all text-sm resize-none"></textarea>
+                                </div>
+
+                                <!-- Inline Validation Alert Box -->
+                                <div id="form-alert" class="hidden rounded-2xl p-4 text-xs sm:text-sm font-bold flex items-center gap-3"></div>
+
+                                <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:opacity-95 text-white font-black text-sm sm:text-base shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2.5 transition-all active:scale-[0.99]">
+                                    <span>إرسال الرسالة الآن</span>
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative z-10 border-t border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-obsidian-950/80 backdrop-blur-xl py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-500 via-cyan-500 to-gold-500 flex items-center justify-center text-white font-black text-xs">
+                    ن غ
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
+                    © <span id="current-year">2026</span> جميع الحقوق محفوظة للمطور <span class="text-emerald-600 dark:text-emerald-400">نايف عبدالله الغامدي</span>
+                </p>
+            </div>
+
+            <button id="back-to-top" aria-label="العودة للأعلى" class="px-4 py-2 rounded-full bento-card hover:border-emerald-400 text-xs font-extrabold text-slate-700 dark:text-slate-200 flex items-center gap-2 transition-all hover:-translate-y-0.5">
+                <span>العودة للأعلى</span>
+                <i data-lucide="arrow-up" class="w-3.5 h-3.5 text-emerald-500"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE CASE STUDY MODAL ==================== -->
+    <div id="case-study-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian-950/85 backdrop-blur-lg transition-opacity">
+        <div class="relative w-full max-w-3xl rounded-3xl bg-white dark:bg-obsidian-900 border border-emerald-500/30 shadow-2xl overflow-hidden">
+            <!-- Visual Preview Mockup Header -->
+            <div id="modal-hero-banner" class="relative h-48 sm:h-56 p-6 flex flex-col justify-between bg-gradient-to-br from-emerald-900 via-obsidian-900 to-cyan-900 overflow-hidden">
+                <!-- Decorative SVG Mesh Grid inside Mockup -->
+                <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="modal-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="white" stroke-width="0.75"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#modal-grid)" />
+                </svg>
+
+                <div class="relative z-10 flex items-center justify-between">
+                    <span id="modal-badge" class="px-3.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/15 text-white text-xs font-extrabold"></span>
+                    <button id="modal-close-top" aria-label="إغلاق" class="w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-md transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Interactive Preview Mockup Bar -->
+                <div class="relative z-10 flex items-center gap-4">
+                    <div id="modal-icon-box" class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-xl"></div>
+                    <div>
+                        <h3 id="modal-title" class="text-2xl sm:text-3xl font-black text-white"></h3>
+                        <p id="modal-subtitle" class="text-xs sm:text-sm font-mono text-emerald-300 mt-0.5" dir="ltr"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case Study Body -->
+            <div class="p-6 sm:p-8 space-y-6 max-h-[70vh] overflow-y-auto">
+                <div class="space-y-2">
+                    <h4 class="text-xs font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">نظرة عامة على المشروع</h4>
+                    <p id="modal-desc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <!-- Architecture & Key Features -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="rounded-2xl bg-slate-100/80 dark:bg-obsidian-950/80 p-5 border border-slate-200/70 dark:border-white/5 space-y-3">
+                        <h4 class="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="cpu" class="w-4 h-4 text-cyan-500"></i>
+                            <span>البنية المعمارية</span>
+                        </h4>
+                        <p id="modal-arch" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <div class="rounded-2xl bg-slate-100/80 dark:bg-obsidian-950/80 p-5 border border-slate-200/70 dark:border-white/5 space-y-3">
+                        <h4 class="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+                            <span>أبرز المميزات</span>
+                        </h4>
+                        <ul id="modal-features" class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300"></ul>
+                    </div>
+                </div>
+
+                <!-- Tech Stack Badges -->
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-black text-slate-900 dark:text-white">التقنيات والأدوات المستخدمة:</h4>
+                    <div id="modal-tech-list" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="pt-4 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-end gap-3">
+                    <button id="modal-close-bottom" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 font-bold text-xs sm:text-sm hover:opacity-90 transition-opacity">
+                        إغلاق النافذة
+                    </button>
+                    <a href="#contact" onclick="closeCaseModal()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-600 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 flex items-center gap-2 hover:opacity-95 transition-opacity">
+                        <span>اطلب نظاماً مشابهاً</span>
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="rounded-2xl bg-obsidian-900 text-white border border-emerald-500/40 px-5 py-3.5 shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-extrabold">
+            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
+            <span id="toast-text">تم النسخ بنجاح!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERACTIVITY ENGINE ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            /* -------------------- 1. THEME PERSISTENCE (DARK / LIGHT) -------------------- */
+            const htmlEl = document.documentElement;
+            const themeBtn = document.getElementById('theme-toggle');
+            if (localStorage.getItem('naif-cyber-theme') === 'light') {
+                htmlEl.classList.remove('dark');
+            } else {
+                htmlEl.classList.add('dark');
+            }
+
+            themeBtn.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                localStorage.setItem('naif-cyber-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            });
+
+            /* -------------------- 2. SCROLL PROGRESS & ACTIVE NAV PILL -------------------- */
+            const scrollProgress = document.getElementById('scroll-progress');
+            const sections = document.querySelectorAll('section[id]');
+            const navPills = document.querySelectorAll('.nav-pill');
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                scrollProgress.style.width = `${progress}%`;
+
+                let currentId = 'home';
+                sections.forEach(sec => {
+                    const top = sec.offsetTop - 160;
+                    if (scrollTop >= top) currentId = sec.getAttribute('id');
+                });
+
+                navPills.forEach(pill => {
+                    const href = pill.getAttribute('href').substring(1);
+                    if (href === currentId) {
+                        pill.classList.add('bg-emerald-500', 'text-white', 'shadow-sm');
+                        pill.classList.remove('text-slate-600', 'dark:text-slate-300');
+                    } else {
+                        pill.classList.remove('bg-emerald-500', 'text-white', 'shadow-sm');
+                        pill.classList.add('text-slate-600', 'dark:text-slate-300');
+                    }
+                });
+            });
+
+            /* -------------------- 3. MOBILE MENU DRAWER -------------------- */
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+
+            function toggleDrawer() {
+                mobileMenu.classList.toggle('hidden');
+                openIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+            }
+            mobileBtn.addEventListener('click', toggleDrawer);
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleDrawer();
+                });
+            });
+
+            /* -------------------- 4. BENTO SPOTLIGHT HOVER EFFECT -------------------- */
+            document.addEventListener('mousemove', (e) => {
+                document.querySelectorAll('.bento-card').forEach(card => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            /* -------------------- 5. HERO TYPING EFFECT -------------------- */
+            const heroRoles = [
+                "مطور تطبيقات الويب المتكاملة",
+                "مصمم واجهات وتجربة مستخدم UI/UX",
+                "مطور أنظمة سطح المكتب والأتمتة",
+                "مهندس حلول الذكاء الاصطناعي و APIs"
+            ];
+            let rIdx = 0, cIdx = 0, deleting = false;
+            const typingEl = document.getElementById('typing-text');
+
+            function runTyping() {
+                const word = heroRoles[rIdx];
+                typingEl.textContent = deleting ? word.substring(0, cIdx - 1) : word.substring(0, cIdx + 1);
+                cIdx += deleting ? -1 : 1;
+
+                let speed = deleting ? 40 : 80;
+                if (!deleting && cIdx === word.length) {
+                    speed = 2100;
+                    deleting = true;
+                } else if (deleting && cIdx === 0) {
+                    deleting = false;
+                    rIdx = (rIdx + 1) % heroRoles.length;
+                    speed = 350;
+                }
+                setTimeout(runTyping, speed);
+            }
+            runTyping();
+
+            /* -------------------- 6. INTERACTIVE 3D WORKSPACE CARD & TABS -------------------- */
+            const workspaceCard = document.getElementById('workspace-tilt');
+            if (workspaceCard) {
+                workspaceCard.addEventListener('mousemove', (e) => {
+                    const rect = workspaceCard.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    workspaceCard.style.transform = `perspective(1100px) rotateX(${y * -9}deg) rotateY(${x * 9}deg)`;
+                });
+                workspaceCard.addEventListener('mouseleave', () => {
+                    workspaceCard.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
+                });
+            }
+
+            const codeSnippets = {
+                profile: `<span class="text-slate-500">// Naif Abdullah Alghamdi - Developer Profile</span>
+{
+  <span class="text-emerald-400">"name"</span>: <span class="text-amber-300">"Naif Abdullah Alghamdi"</span>,
+  <span class="text-emerald-400">"title"</span>: <span class="text-amber-300">"Full-Stack Developer & UI/UX Designer"</span>,
+  <span class="text-emerald-400">"base"</span>: <span class="text-amber-300">"Jeddah, Saudi Arabia"</span>,
+  <span class="text-emerald-400">"focus"</span>: [
+    <span class="text-cyan-300">"Interactive Web Platforms"</span>,
+    <span class="text-cyan-300">"Cloud & Realtime Systems"</span>,
+    <span class="text-cyan-300">"AI & Workflow Automation"</span>
+  ],
+  <span class="text-emerald-400">"availableForHire"</span>: <span class="text-purple-400">true</span>
+}`,
+                stack: `<span class="text-purple-400">export const</span> <span class="text-cyan-300">techArchitecture</span> = {
+  <span class="text-emerald-400">frontend</span>: [<span class="text-amber-300">"HTML5"</span>, <span class="text-amber-300">"Tailwind CSS"</span>, <span class="text-amber-300">"JavaScript ES6+"</span>, <span class="text-amber-300">"React"</span>],
+  <span class="text-emerald-400">cloudAndDb</span>: [<span class="text-amber-300">"Firebase Firestore"</span>, <span class="text-amber-300">"MySQL"</span>, <span class="text-amber-300">"MS Access"</span>],
+  <span class="text-emerald-400">desktopAndOps</span>: [<span class="text-amber-300">"C#"</span>, <span class="text-amber-300">"VB.NET"</span>, <span class="text-amber-300">"Python"</span>, <span class="text-amber-300">"Docker"</span>, <span class="text-amber-300">"n8n"</span>],
+  <span class="text-emerald-400">aiIntegrations</span>: [<span class="text-amber-300">"Gemini API"</span>, <span class="text-amber-300">"OpenAI"</span>, <span class="text-amber-300">"WhatsApp API"</span>]
+};`,
+                deploy: `<span class="text-slate-500">#!/bin/bash</span>
+<span class="text-cyan-400">echo</span> <span class="text-amber-300">"🚀 Initializing Naif.Dev Production Build..."</span>
+npm run optimize:rtl-ui
+docker compose up -d n8n-automation-engine
+firebase deploy --only hosting,firestore
+<span class="text-emerald-400">echo</span> <span class="text-amber-300">"✅ Deployment Live! Latency: 18ms | RTL: 100%"</span>`
+            };
+
+            const codeViewport = document.getElementById('code-viewport');
+            const codeTabBtns = document.querySelectorAll('.code-tab-btn');
+            codeViewport.innerHTML = codeSnippets.profile;
+
+            codeTabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    codeTabBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-emerald-500/20', 'text-emerald-400', 'border', 'border-emerald-500/30');
+                        b.classList.add('text-slate-400');
+                    });
+                    btn.classList.add('active', 'bg-emerald-500/20', 'text-emerald-400', 'border', 'border-emerald-500/30');
+                    btn.classList.remove('text-slate-400');
+                    codeViewport.innerHTML = codeSnippets[btn.getAttribute('data-code-tab')];
+                });
+            });
+
+            // Simulated Build & Deploy Button
+            const runDeployBtn = document.getElementById('run-deploy-btn');
+            const terminalStatus = document.getElementById('terminal-status-text');
+            let isBuilding = false;
+
+            runDeployBtn.addEventListener('click', () => {
+                if (isBuilding) return;
+                isBuilding = true;
+                terminalStatus.className = 'text-amber-400';
+                terminalStatus.textContent = '⏳ Compiling RTL modules & bundling assets...';
+
+                setTimeout(() => {
+                    terminalStatus.className = 'text-cyan-400';
+                    terminalStatus.textContent = '⚡ Syncing Firebase & AI endpoints...';
+                }, 900);
+
+                setTimeout(() => {
+                    terminalStatus.className = 'text-emerald-400 font-bold';
+                    terminalStatus.textContent = '✅ Build Succeeded! Deployed in 1.4s (100/100 Lighthouse).';
+                    isBuilding = false;
+                }, 1900);
+            });
+
+            /* -------------------- 7. SCROLL REVEAL & STAT COUNTERS -------------------- */
+            let statsAnimated = false;
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        if (entry.target.id === 'about' && !statsAnimated) {
+                            statsAnimated = true;
+                            document.querySelectorAll('.counter').forEach(el => {
+                                const target = +el.getAttribute('data-target');
+                                let count = 0;
+                                const step = Math.ceil(target / 35);
+                                const timer = setInterval(() => {
+                                    count += step;
+                                    if (count >= target) {
+                                        el.textContent = target;
+                                        clearInterval(timer);
+                                    } else {
+                                        el.textContent = count;
+                                    }
+                                }, 35);
+                            });
+                        }
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            /* -------------------- 8. SKILLS MATRIX FILTERING -------------------- */
+            const skillsList = [
+                { name: "HTML5 & CSS3", cat: "web", level: 98, icon: "file-code-2", desc: "بناء هياكل صفحات قياسية وتنسيقات متجاوبة فائقة الدقة." },
+                { name: "Tailwind CSS", cat: "web", level: 97, icon: "palette", desc: "تصميم واجهات عصرية سريعة مع دعم متكامل للغة العربية RTL." },
+                { name: "JavaScript (ES6+)", cat: "web", level: 95, icon: "braces", desc: "برمجة تفاعلية متقدمة وإدارة الحالة والتكامل مع الخدمات السحابية." },
+                { name: "React.js", cat: "web", level: 90, icon: "atom", desc: "تطوير تطبيقات الويب التفاعلية بمكونات مرنة وقابلة للتوسع." },
+                { name: "Firebase Realtime & Firestore", cat: "cloud", level: 96, icon: "flame", desc: "قواعد بيانات سحابية لحظية ومصادقة مستخدمين عالية الأمان." },
+                { name: "MySQL & MS Access", cat: "cloud", level: 92, icon: "database", desc: "تصميم وهندسة قواعد البيانات العلائقية والاستعلامات المتقدمة." },
+                { name: "C# & VB.NET", cat: "desktop", level: 93, icon: "monitor-cog", desc: "تطوير تطبيقات سطح مكتب مؤسسية وأنظمة إدارية متكاملة." },
+                { name: "Crystal Reports", cat: "desktop", level: 91, icon: "printer", desc: "تصميم الفواتير والتقارير الطباعية الاحترافية للأنظمة." },
+                { name: "n8n & Docker", cat: "desktop", level: 90, icon: "container", desc: "بناء مسارات الأتمتة السحابية ونشر الحاويات البرمجية." },
+                { name: "Python Automation", cat: "desktop", level: 89, icon: "terminal", desc: "برمجة سكربتات الأتمتة ومعالجة البيانات وبناء واجهات API." },
+                { name: "Gemini & OpenAI APIs", cat: "ai", level: 94, icon: "sparkles", desc: "دمج قدرات الذكاء الاصطناعي التوليدي في التطبيقات والأنظمة." },
+                { name: "WhatsApp & YouTube APIs", cat: "ai", level: 95, icon: "share-2", desc: "ربط الحجوزات والمنصات الرقمية بإشعارات ومصادر بيانات حية." }
+            ];
+
+            const skillsGrid = document.getElementById('skills-grid');
+            const skillBtns = document.querySelectorAll('.skill-filter-btn');
+
+            function renderSkills(cat = 'all') {
+                const items = cat === 'all' ? skillsList : skillsList.filter(s => s.cat === cat);
+                skillsGrid.innerHTML = items.map(s => `
+                    <div class="bento-card rounded-3xl p-5 flex flex-col justify-between group">
+                        <div class="relative z-10 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-xs font-mono font-extrabold text-gold-500">${s.level}%</span>
+                            </div>
+                            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white font-mono" dir="ltr">${s.name}</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${s.desc}</p>
+                        </div>
+                        <div class="relative z-10 mt-4 pt-2">
+                            <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-obsidian-950 overflow-hidden">
+                                <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-cyan-400 to-gold-500" style="width: ${s.level}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                lucide.createIcons();
+            }
+
+            skillBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    skillBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-gradient-to-r', 'from-emerald-500', 'to-cyan-600', 'text-white', 'shadow-lg', 'shadow-emerald-500/25');
+                        b.classList.add('bento-card', 'text-slate-700', 'dark:text-slate-300');
+                    });
+                    btn.classList.add('active', 'bg-gradient-to-r', 'from-emerald-500', 'to-cyan-600', 'text-white', 'shadow-lg', 'shadow-emerald-500/25');
+                    btn.classList.remove('bento-card', 'text-slate-700', 'dark:text-slate-300');
+                    renderSkills(btn.getAttribute('data-skill-cat'));
+                });
+            });
+            renderSkills('all');
+
+            /* -------------------- 9. FEATURED PROJECTS & CASE STUDY MODAL -------------------- */
+            const projectsList = [
+                {
+                    id: 1,
+                    title: "منصة جلسات سكون الشاطئية",
+                    subtitle: "Jalsat Sukoon Beach Booking Platform",
+                    cat: "web",
+                    badge: "منصة حجوزات ولوحة تحكم",
+                    gradient: "from-emerald-800 via-teal-900 to-cyan-900",
+                    icon: "waves",
+                    summary: "نظام حجوزات متكامل ولوحة تحكم لحظية لمنتجع وجلسات شاطئية مع تأكيد فوري عبر واتساب.",
+                    description: "منصة رقمية متكاملة مصممة لإدارة وحجز الجلسات الشاطئية بمرونة عالية. تتيح للعملاء استعراض الباقات والأوقات المتاحة وإتمام الحجز بخطوات بسيطة، مع مزامنة فورية للبيانات ولوحة تحكم شاملة للإدارة وإرسال تأكيدات الحجز مباشرة عبر واتساب.",
+                    architecture: "تعتمد المنصة على بنية Serverless سريعة باستخدام Firebase Realtime Database & Firestore لضمان عدم تعارض الحجوزات في نفس اللحظة، مع واجهة أمامية متجاوبة بالكامل.",
+                    features: [
+                        "حجز تفاعلي حسب التاريخ والفترة الزمنية",
+                        "تأكيد فوري وإرسال تفاصيل الحجز عبر WhatsApp API",
+                        "لوحة تحكم لحظية لإدارة الجلسات والأسعار",
+                        "تجربة مستخدم سلسة ومهيأة للجوال"
+                    ],
+                    tech: ["HTML5", "Tailwind CSS", "JavaScript", "Firebase Realtime", "Firestore", "WhatsApp API"]
+                },
+                {
+                    id: 2,
+                    title: "دليل عين جدة",
+                    subtitle: "Ain Jeddah Interactive City Guide",
+                    cat: "web",
+                    badge: "منصة استكشاف تفاعلية",
+                    gradient: "from-amber-800 via-obsidian-900 to-emerald-900",
+                    icon: "coffee",
+                    summary: "منصة تفاعلية لاستكشاف أفضل المقاهي والمطاعم ومحامص القهوة المختصة في جدة.",
+                    description: "دليل رقمي عصري يجمع أبرز الوجهات والمقاهي والمطاعم ومحامص القهوة المختصة في مدينة جدة، مع محرك بحث وتصفية فوري حسب الحي والتصنيف لتسهيل الوصول لأفضل التجارب المحلية.",
+                    architecture: "مبني بتقنية Single-Page Application خفيفة وسريعة مع تخزين البيانات السحابي في Firebase وتصميم عربي (RTL) مريح بصرياً.",
+                    features: [
+                        "بحث وتصفية ذكية حسب التصنيف والحي",
+                        "عرض تفاصيل الأماكن والمواقع الجغرافية",
+                        "تحديث لحظي للبيانات عبر Firebase",
+                        "تصميم متجاوب بالكامل مع كافة الشاشات"
+                    ],
+                    tech: ["JavaScript ES6+", "Tailwind CSS", "Firebase", "Responsive RTL UI"]
+                },
+                {
+                    id: 3,
+                    title: "منصة المتجر الرقمي (TJR Store)",
+                    subtitle: "TJR Digital Products & Cloud Store",
+                    cat: "cloud",
+                    badge: "تجارة إلكترونية رقمية",
+                    gradient: "from-cyan-800 via-obsidian-900 to-indigo-950",
+                    icon: "shopping-bag",
+                    summary: "متجر بيع الملفات الرقمية مع لوحة إدارة متكاملة وطلب مباشر عبر واتساب.",
+                    description: "منصة متكاملة لبيع وتوزيع المنتجات والملفات الرقمية والقوالب الجاهزة، توفر تجربة تصفح وشراء سريعة للعملاء مع لوحة تحكم إدارية لرفع الملفات وإدارة الطلبات والأسعار.",
+                    architecture: "يستخدم Firebase Cloud Storage لتخزين الملفات الرقمية بأمان، مع Firestore لإدارة كتالوج المنتجات وسجل الطلبات الفورية.",
+                    features: [
+                        "عرض احترافي للمنتجات الرقمية ومعاينتها",
+                        "نظام طلب مباشر وسريع عبر واتساب",
+                        "لوحة إدارة متكاملة لإضافة وتعديل المنتجات",
+                        "حفظ وتنظيم الملفات عبر Cloud Storage"
+                    ],
+                    tech: ["Firebase", "Cloud Storage", "Tailwind CSS", "JavaScript"]
+                },
+                {
+                    id: 4,
+                    title: "نظام إدارة الموظفين السحابي (Emplooy HR)",
+                    subtitle: "Emplooy Cloud HR & Workforce System",
+                    cat: "cloud",
+                    badge: "نظام سحابي وإداري",
+                    gradient: "from-emerald-900 via-obsidian-900 to-gold-900",
+                    icon: "users",
+                    summary: "تطبيق ويب لإدارة شؤون الموظفين والبيانات لحظياً بواجهة زجاجية حديثة.",
+                    description: "نظام سحابي ذكي لإدارة بيانات الموظفين، الأقسام، الحضور، والإجازات في الوقت الفعلي، مصمم بواجهة زجاجية عصرية تمنح فرق الموارد البشرية سرعة ووضوحاً في اتخاذ القرار.",
+                    architecture: "يجمع بين المزامنة السحابية الفورية عبر Firebase والتخزين المحلي الذكي LocalStorage لضمان سرعة الأداء واستمرارية العمل.",
+                    features: [
+                        "إدارة شاملة لملفات الموظفين والبيانات الوظيفية",
+                        "تحديثات لحظية فورية بدون إعادة تحميل الصفحة",
+                        "واجهة زجاجية عصرية تدعم الوضع الليلي والنهاري",
+                        "تصدير وبحث سريع في سجلات الموظفين"
+                    ],
+                    tech: ["Firebase", "Modern Glass UI", "LocalStorage", "JavaScript"]
+                },
+                {
+                    id: 5,
+                    title: "منظومة الأتمتة الذكية (AI & Workflow)",
+                    subtitle: "Enterprise AI & n8n Automation Engine",
+                    cat: "automation",
+                    badge: "أتمتة وذكاء اصطناعي",
+                    gradient: "from-teal-900 via-obsidian-950 to-cyan-950",
+                    icon: "bot",
+                    summary: "أتمتة سير العمل وربط واجهات OpenAI و Gemini و YouTube API عبر Docker و n8n.",
+                    description: "بنية أتمتة متكاملة تربط بين التطبيقات وقواعد البيانات ونماذج الذكاء الاصطناعي التوليدي لتنفيذ المهام المتكررة، تحليل البيانات، وإدارة المحتوى تلقائياً بدقة وموثوقية عالية.",
+                    architecture: "تعمل المنظومة داخل حاويات Docker معزولة تدير محرك n8n وسكربتات Python المخصصة للتكامل مع واجهات OpenAI و Gemini و YouTube API.",
+                    features: [
+                        "تصميم مسارات عمل ذكية متعددة الخطوات عبر n8n",
+                        "تكامل مباشر مع نماذج OpenAI و Gemini API",
+                        "أتمتة جلب وتحليل البيانات عبر YouTube API",
+                        "نشر مرن ومستقر باستخدام Docker و Python"
+                    ],
+                    tech: ["n8n", "Docker", "Python", "OpenAI API", "Gemini API", "YouTube API"]
+                },
+                {
+                    id: 6,
+                    title: "أنظمة قواعد البيانات المؤسسية",
+                    subtitle: "Enterprise Desktop & Reporting Suite",
+                    cat: "automation",
+                    badge: "تطبيقات سطح مكتب وتقارير",
+                    gradient: "from-slate-800 via-obsidian-900 to-amber-950",
+                    icon: "database-zap",
+                    summary: "تطبيقات سطح مكتب متكاملة لإدارة السجلات والعمليات والتقارير الطباعية.",
+                    description: "حزمة تطبيقات سطح مكتب مخصصة للشركات والمؤسسات لإدارة السجلات، المخزون، والحسابات بدقة عالية، مع نظام تقارير طباعية احترافية قابلة للتخصيص.",
+                    architecture: "مبنية على بيئة .NET (C# و VB.NET) مع قواعد بيانات علائقية MySQL و MS Access ومحرك تقارير Crystal Reports.",
+                    features: [
+                        "واجهات إدخال سريعة ومصممة للعمل المكثف",
+                        "إدارة صلاحيات المستخدمين والنسخ الاحتياطي",
+                        "تقارير وفواتير احترافية عبر Crystal Reports",
+                        "استقرار وأداء عالٍ على بيئات Windows"
+                    ],
+                    tech: ["C#", "VB.NET", "MySQL", "MS Access", "Crystal Reports"]
+                }
+            ];
+
+            const projectsGrid = document.getElementById('projects-grid');
+            const projFilterBtns = document.querySelectorAll('.proj-filter-btn');
+
+            function renderProjects(cat = 'all') {
+                const items = cat === 'all' ? projectsList : projectsList.filter(p => p.cat === cat);
+                projectsGrid.innerHTML = items.map(p => `
+                    <article class="bento-card rounded-3xl flex flex-col justify-between group hover:-translate-y-2 transition-all">
+                        <div class="relative z-10">
+                            <!-- Card Top Banner -->
+                            <div class="h-44 bg-gradient-to-br ${p.gradient} p-6 relative overflow-hidden flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                                        <i data-lucide="${p.icon}" class="w-6 h-6"></i>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-black/35 backdrop-blur-md text-white text-[11px] font-extrabold border border-white/15">
+                                        ${p.badge}
+                                    </span>
+                                </div>
+                                <p class="text-[11px] font-mono text-emerald-300/90 truncate" dir="ltr">${p.subtitle}</p>
+                            </div>
+
+                            <!-- Card Text -->
+                            <div class="p-6 space-y-2.5">
+                                <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">
+                                    ${p.title}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                                    ${p.summary}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card Tech & Action -->
+                        <div class="relative z-10 px-6 pb-6 pt-2 space-y-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${p.tech.slice(0, 3).map(t => `
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-obsidian-950/90 border border-slate-300/40 dark:border-white/5 text-[10px] font-mono font-bold text-slate-700 dark:text-slate-300">${t}</span>
+                                `).join('')}
+                            </div>
+
+                            <button onclick="openCaseModal(${p.id})" class="w-full py-3 rounded-2xl bg-slate-100 dark:bg-obsidian-950/90 hover:bg-gradient-to-r hover:from-emerald-500 hover:to-cyan-600 text-slate-800 dark:text-white hover:text-white border border-slate-200/80 dark:border-white/10 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                                <span>دراسة الحالة والمعاينة</span>
+                                <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+                `).join('');
+                lucide.createIcons();
+            }
+
+            projFilterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    projFilterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-gradient-to-r', 'from-emerald-500', 'to-cyan-600', 'text-white', 'shadow-lg', 'shadow-emerald-500/20');
+                        b.classList.add('bento-card', 'text-slate-700', 'dark:text-slate-300');
+                    });
+                    btn.classList.add('active', 'bg-gradient-to-r', 'from-emerald-500', 'to-cyan-600', 'text-white', 'shadow-lg', 'shadow-emerald-500/20');
+                    btn.classList.remove('bento-card', 'text-slate-700', 'dark:text-slate-300');
+                    renderProjects(btn.getAttribute('data-proj-cat'));
+                });
+            });
+            renderProjects('all');
+
+            /* -------------------- 10. CASE STUDY MODAL CONTROLS -------------------- */
+            const caseModal = document.getElementById('case-study-modal');
+
+            window.openCaseModal = function(id) {
+                const proj = projectsList.find(p => p.id === id);
+                if (!proj) return;
+
+                document.getElementById('modal-hero-banner').className = `relative h-48 sm:h-56 p-6 flex flex-col justify-between bg-gradient-to-br ${proj.gradient} overflow-hidden`;
+                document.getElementById('modal-badge').textContent = proj.badge;
+                document.getElementById('modal-icon-box').innerHTML = `<i data-lucide="${proj.icon}" class="w-8 h-8"></i>`;
+                document.getElementById('modal-title').textContent = proj.title;
+                document.getElementById('modal-subtitle').textContent = proj.subtitle;
+                document.getElementById('modal-desc').textContent = proj.description;
+                document.getElementById('modal-arch').textContent = proj.architecture;
+
+                document.getElementById('modal-features').innerHTML = proj.features.map(f => `
+                    <li class="flex items-start gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+                        <span>${f}</span>
+                    </li>
+                `).join('');
+
+                document.getElementById('modal-tech-list').innerHTML = proj.tech.map(t => `
+                    <span class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">${t}</span>
+                `).join('');
+
+                caseModal.classList.remove('hidden');
+                caseModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                lucide.createIcons();
+            };
+
+            window.closeCaseModal = function() {
+                caseModal.classList.add('hidden');
+                caseModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            document.getElementById('modal-close-top').addEventListener('click', closeCaseModal);
+            document.getElementById('modal-close-bottom').addEventListener('click', closeCaseModal);
+            caseModal.addEventListener('click', (e) => {
+                if (e.target === caseModal) closeCaseModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !caseModal.classList.contains('hidden')) closeCaseModal();
+            });
+
+            /* -------------------- 11. SMART CONTACT FORM & CLIPBOARD -------------------- */
+            const contactForm = document.getElementById('contact-form');
+            const formAlert = document.getElementById('form-alert');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('sender-name').value.trim();
+                const contact = document.getElementById('sender-contact').value.trim();
+                const msg = document.getElementById('sender-message').value.trim();
+
+                if (!name || !contact || !msg) {
+                    formAlert.className = 'rounded-2xl p-4 text-xs sm:text-sm font-extrabold flex items-center gap-3 bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30';
+                    formAlert.innerHTML = `<i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i><span>يرجى إكمال الحقول المطلوبة قبل الإرسال.</span>`;
+                    formAlert.classList.remove('hidden');
+                    lucide.createIcons();
+                    return;
+                }
+
+                formAlert.className = 'rounded-2xl p-4 text-xs sm:text-sm font-extrabold flex items-center gap-3 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30';
+                formAlert.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i><span>تم استلام رسالتك بنجاح يا ${name}! سيتواصل معك نايف الغامدي في أقرب وقت.</span>`;
+                formAlert.classList.remove('hidden');
+                lucide.createIcons();
+                contactForm.reset();
+                showToast('تم إرسال رسالتك بنجاح!');
+            });
+
+            window.copyTextToClipboard = function(text) {
+                const input = document.createElement('input');
+                input.value = text;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                showToast('تم نسخ البريد الإلكتروني: ' + text);
+            };
+
+            function showToast(message) {
+                const toast = document.getElementById('toast-box');
+                document.getElementById('toast-text').textContent = message;
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('translate-y-24', 'opacity-0');
+                }, 3000);
+            }
+
+            /* -------------------- 12. BACK TO TOP -------------------- */
+            document.getElementById('back-to-top').addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
